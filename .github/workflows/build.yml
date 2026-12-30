@@ -21,18 +21,17 @@ jobs:
       - name: Clone EDK2 and EDK2-Platforms
         run: |
           cd ..
-          git clone --depth 1 --branch edk2-stable202302 https://github.com
-          cd edk2 && git submodule update --init --depth 1 && cd ..
-          git clone --depth 1 https://github.com
+          git clone "https://github.com/tianocore/edk2.git" --recursive -b edk2-stable202302
+          git clone "https://github.com/tianocore/edk2-platforms.git"
 
       - name: Run firstrun and build
         run: |
-          chmod +x firstrun.sh build.sh
-          ./firstrun.sh || true
+          chmod +x firstrun.sh build.sh build_bootshim.sh build_common.sh
+          ./firstrun.sh
           ./build.sh
 
       - name: Upload boot-uefi.img
         uses: actions/upload-artifact@v4
         with:
           name: boot-uefi-dandelion
-          path: "**/boot*.img"
+          path: "**/boot-uefi.img"
