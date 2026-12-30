@@ -20,9 +20,8 @@ jobs:
 
       - name: Clone EDK2 and EDK2-Platforms
         run: |
-          cd ..
-          git clone "https://github.com/tianocore/edk2.git" --recursive -b edk2-stable202302
-          git clone "https://github.com/tianocore/edk2-platforms.git"
+          git clone "https://github.com" --recursive -b edk2-stable202302
+          git clone "https://github.com"
 
       - name: Run firstrun and build
         run: |
