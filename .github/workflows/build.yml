@@ -1,0 +1,38 @@
+name: Build EDK2 UEFI for Redmi 9A
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout edk2-mt6765
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential uuid-dev iasl git nasm python3 python3-distutils gcc-aarch64-linux-gnu abootimg
+
+      - name: Clone EDK2 and EDK2-Platforms
+        run: |
+          cd ..
+          git clone --depth 1 --branch edk2-stable202302 https://github.com
+          cd edk2 && git submodule update --init --depth 1 && cd ..
+          git clone --depth 1 https://github.com
+
+      - name: Run firstrun and build
+        run: |
+          chmod +x firstrun.sh build.sh
+          ./firstrun.sh || true
+          ./build.sh
+
+      - name: Upload boot-uefi.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-uefi-dandelion
+          path: "**/boot*.img"
